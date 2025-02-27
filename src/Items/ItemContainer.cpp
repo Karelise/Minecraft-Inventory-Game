@@ -89,4 +89,8 @@ void ItemContainer::draw() {
     if (isMouseHovering()) { 
         this->hoverHighlighter.draw(this->collider.getMinX(),this->collider.getMinY());
     }
+
+    if(! this->isEmpty()){
+        this->getCurrentItem().getSprite().draw(this->collider.getMinX(),this->collider.getMinY());
+    }
 }
