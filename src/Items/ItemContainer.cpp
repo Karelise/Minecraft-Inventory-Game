@@ -93,4 +93,6 @@ void ItemContainer::draw() {
     if(! this->isEmpty()){
         this->getCurrentItem().getSprite().draw(this->collider.getMinX(),this->collider.getMinY());
     }
+    if(this->getItemCount() > 1)
+        ofDrawBitmapString(to_string(this->getItemCount()), this->collider.getMinX()+55, this->collider.getMinY()+55);
 }
