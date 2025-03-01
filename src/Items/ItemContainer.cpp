@@ -88,6 +88,9 @@ void ItemContainer::rightSwapWith(ItemContainer& playerContainer) {
 void ItemContainer::draw() {
     if (isMouseHovering()) { 
         this->hoverHighlighter.draw(this->collider.getMinX(),this->collider.getMinY());
+        if(this->currentItem!=Item()){
+            ofDrawBitmapStringHighlight(this->currentItem.getName(),this->collider.getMaxX(),this->collider.getMinY(),(0, 0, 0),(255,255,255));
+        }
     }
 
     if(! this->isEmpty()){
