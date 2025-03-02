@@ -65,6 +65,8 @@ class ofApp : public ofBaseApp {
          */
         void giveItems();
 
+        void giveBeacon();
+
         //--UNUSED--//
         void keyReleased(int key);
         void mouseDragged(int x, int y, int button);

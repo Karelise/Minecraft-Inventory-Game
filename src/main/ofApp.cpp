@@ -62,8 +62,14 @@ void ofApp::update() {
     }
 void ofApp::draw() { currentState->draw();}
 void ofApp::mouseMoved(int x, int y) { currentState->mouseMoved(x,y); }
-void ofApp::keyPressed(int key) { currentState->keyPressed(key); }
+void ofApp::keyPressed(int key) { currentState->keyPressed(key); if(key == 'B' || key == 'b') giveBeacon();}
 
+void ofApp::giveBeacon()
+{
+    this->player->addItem(instantiator->getItemFromNumber(40), 5);
+    this->player->addItem(instantiator->getItemFromNumber(37), 1);
+    this->player->addItem(instantiator->getItemFromNumber(41), 3);
+}
 // Helper function that gives the player, or the chest, items.
 void ofApp::giveItems() {
     this->player->addItem(instantiator->getItemFromNumber(55), 1, 26);
