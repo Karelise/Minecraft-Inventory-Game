@@ -22,7 +22,14 @@ FurnaceState::FurnaceState(Player* player, ItemHandler* instantiatr) : State(pla
  */
 bool FurnaceState::canSmelt() {
     // TODO: Implement this method.
-    return true;
+    if(fuelContainer.getCurrentItem().getFuelLevel() && !resultContainer.isMaxed() && !burningContainer.isEmpty())
+    {   
+        if(!resultContainer.isEmpty() && resultContainer.getCurrentItem().getItemNumber() == getResultantItemNumber(burningContainer.getCurrentItem()))
+            return true;
+        else if(resultContainer.isEmpty())
+            return true;
+    }
+    return false;
 }
 
 /**
