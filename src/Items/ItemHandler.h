@@ -99,5 +99,11 @@ class ItemHandler {
             itemList.push_back(Item(54, 64, 0, getSpriteFromSheet(4, 16), "Cooked potato"));
             itemList.push_back(Item(55, 64, 0, getSpriteFromSheet(11, 11), "Apple"));
             itemList.push_back(Item(56, 64, 0, getSpriteFromSheet(12, 11), "Golden Apple"));
+
+            itemList.push_back(Item(57, 1, 0, getSpriteFromSheet(3, 10), "Ender Pickaxe"));
+            itemList.push_back(Item(58, 1, 0, getSpriteFromSheet(1, 10), "Ender Shovel")); 
+            itemList.push_back(Item(59, 1, 0, getSpriteFromSheet(0, 10), "Ender Sword"));
+            itemList.push_back(Item(60, 1, 0, getSpriteFromSheet(4, 10), "Ender Axe"));
+            itemList.push_back(Item(61, 1, 0, getSpriteFromSheet(2, 10), "Ender Hoe"));
         }
 };
