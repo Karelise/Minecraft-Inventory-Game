@@ -62,13 +62,24 @@ void ofApp::update() {
     }
 void ofApp::draw() { currentState->draw();}
 void ofApp::mouseMoved(int x, int y) { currentState->mouseMoved(x,y); }
-void ofApp::keyPressed(int key) { currentState->keyPressed(key); if(key == 'B' || key == 'b') giveBeacon();}
+void ofApp::keyPressed(int key) { currentState->keyPressed(key); if(key == 'B' || key == 'b') giveBeacon(); else if(key == 'E' || key == 'e') giveEnderToolItems();}
 
+// Debug function that gives the player the materials needed to make a beacon.
 void ofApp::giveBeacon()
 {
     this->player->addItem(instantiator->getItemFromNumber(40), 5);
     this->player->addItem(instantiator->getItemFromNumber(37), 1);
     this->player->addItem(instantiator->getItemFromNumber(41), 3);
+}
+
+void ofApp::giveEnderToolItems(){
+    this->player->addItem(instantiator->getItemFromNumber(50), 64);
+    this->player->addItem(instantiator->getItemFromNumber(42), 5);
+    this->player->addItem(instantiator->getItemFromNumber(8), 1);
+    this->player->addItem(instantiator->getItemFromNumber(13), 1);
+    this->player->addItem(instantiator->getItemFromNumber(18), 1);
+    this->player->addItem(instantiator->getItemFromNumber(23), 1);
+    this->player->addItem(instantiator->getItemFromNumber(28), 1);
 }
 // Helper function that gives the player, or the chest, items.
 void ofApp::giveItems() {
