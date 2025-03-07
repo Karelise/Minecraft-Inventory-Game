@@ -1,0 +1,34 @@
+#pragma once
+#include "State.h"
+
+/**
+ * @class TradingState
+ * @brief Represents the state of the game when the player is interacting with a villager.
+ */
+class TradingState: public State {
+    private:        
+        ItemContainer paymentContainer;
+        ItemContainer itemForSaleContainer;
+        vector<int> tradableItems;
+        ofImage paymentItem;
+        ofImage availableTradeItem;
+        ItemHandler* instantiator;
+
+    public:
+    /**
+    * @brief Constructs a TradingState object with a player and an item handler pointer.
+    * @param player Player pointer.
+    * @param instantiator Item handler pointer.
+    */
+    TradingState(Player* player, ItemHandler* instantiator);
+
+    bool canTrade();
+    void trade();
+    void keyPressed(int key) { if (key == 'T' || key == 't') trade(); };
+
+
+    void mouseMoved(int x, int y);
+    void mousePressed(int x, int y, int button);
+    void draw();
+    void update();
+};
