@@ -67,6 +67,8 @@ class ofApp : public ofBaseApp {
 
         void giveBeacon();
 
+        void giveEnderToolItems();
+
         //--UNUSED--//
         void keyReleased(int key);
         void mouseDragged(int x, int y, int button);
