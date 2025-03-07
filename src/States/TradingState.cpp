@@ -11,9 +11,8 @@ TradingState::TradingState(Player* player, ItemHandler* instantiator): State(pla
 
 }
 
-bool TradingState:: canTrade(){}
+bool TradingState:: canTrade(){return true;}
 void TradingState::trade(){}
-void TradingState::keyPressed(int key) { if (key == 'T' || key == 't') trade(); }
 
 
 void TradingState::mouseMoved(int x, int y){}
