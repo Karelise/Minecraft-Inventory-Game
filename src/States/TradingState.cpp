@@ -2,7 +2,7 @@
 
 TradingState::TradingState(Player* player, ItemHandler* instantiator): State(player){
     this->instantiator = instantiator;
-    this->background.load("images/states/crafting.png");
+    this->background.load("images/states/villagerState.png");
     this-> paymentContainer = ItemContainer(496,139); // Must Change
     this-> itemForSaleContainer = ItemContainer(496,139); //Must Change
     //vector<int> tradableItems;
