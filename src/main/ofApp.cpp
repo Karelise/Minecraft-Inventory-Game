@@ -7,6 +7,7 @@ void ofApp::setup() {
     this->craftingState = new CraftingState(player,instantiator);
     this->furnaceState = new FurnaceState(player,instantiator);
     this->generatorState= new GeneratorState(player,instantiator);
+    this->tradingState = new TradingState(player, instantiator);
 
     this->relaxingMusic.load("audio/miceOnVenus.mp3");
     this->relaxingMusic.play();
@@ -50,6 +51,9 @@ void ofApp::mousePressed(int x, int y, int button) {
                 }
                 else if (stateButton.getTargetState() == "generator") {
                     this->currentState = generatorState;
+                }
+                else if (stateButton.getTargetState() == "trading") {
+                    this->currentState = tradingState;
                 }
                 stateButton.playSoundEffect();
             }
