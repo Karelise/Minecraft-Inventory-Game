@@ -3,8 +3,9 @@
 TradingState::TradingState(Player* player, ItemHandler* instantiator): State(player){
     this->instantiator = instantiator;
     this->background.load("images/states/villagerState.png");
-    this-> paymentContainer = ItemContainer(296,139); // Must Change
-    this-> itemForSaleContainer = ItemContainer(496,119); //Must Change
+    this-> paymentContainer1 = ItemContainer(140,210); // Must Change
+    this-> paymentContainer2 = ItemContainer(245,210); // Must Change
+    this-> itemForSaleContainer = ItemContainer(485,215); //Must Change
     //vector<int> tradableItems;
     ofImage paymentItem;
     ofImage availableTradeItem;
@@ -16,7 +17,9 @@ void TradingState::trade(){
         Item newItem = instantiator->getItemFromNumber(2);
         this->itemForSaleContainer.setCurrentItem(newItem);
         Item newItem2 = instantiator->getItemFromNumber(3);
-        this->paymentContainer.setCurrentItem(newItem);
+        this->paymentContainer1.setCurrentItem(newItem2);
+        Item newItem3 = instantiator->getItemFromNumber(1);
+        this-> paymentContainer2.setCurrentItem(newItem3);
 }
 
 
@@ -33,7 +36,8 @@ void TradingState::mousePressed(int x, int y, int button){
 void TradingState::draw(){
     this->trade();
     this->background.draw(0,0);
-    this->paymentContainer.draw();
+    this->paymentContainer1.draw();
+    this->paymentContainer2.draw();
     this->itemForSaleContainer.draw();
     this->getPlayer()->draw();
 }

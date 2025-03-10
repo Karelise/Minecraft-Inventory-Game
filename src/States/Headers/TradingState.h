@@ -7,7 +7,8 @@
  */
 class TradingState: public State {
     private:        
-        ItemContainer paymentContainer;
+        ItemContainer paymentContainer1;
+        ItemContainer paymentContainer2;
         ItemContainer itemForSaleContainer;
         vector<int> tradableItems;
         ofImage paymentItem;
