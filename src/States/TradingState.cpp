@@ -13,24 +13,33 @@ TradingState::TradingState(Player* player, ItemHandler* instantiator): State(pla
 }
 
 bool TradingState:: canTrade(){return true;}
-void TradingState::trade(){
-        Item newItem = instantiator->getItemFromNumber(2);
-        this->itemForSaleContainer.setCurrentItem(newItem);
-        Item newItem2 = instantiator->getItemFromNumber(3);
-        this->paymentContainer1.setCurrentItem(newItem2);
-        Item newItem3 = instantiator->getItemFromNumber(1);
-        this-> paymentContainer2.setCurrentItem(newItem3);
-}
+void TradingState::trade(){}
 
 
 void TradingState::mouseMoved(int x, int y){
     State::mouseMoved(x,y);
-
-    //check if entered the trading slots=
+    //checks if the mouse entered the trading slots
+    this->paymentContainer1.mouseEntered(x,y);
+    this->paymentContainer2.mouseEntered(x,y);
+    this->itemForSaleContainer.mouseEntered(x,y);
 }
 void TradingState::mousePressed(int x, int y, int button){
     State::mousePressed(x,y,button);
-    //check if clicked on trading slots
+    //checks if player clicked on trading slots
+    if (button == 0) {
+        this->paymentContainer1.leftMouseClicked(x,y,this->getPlayer()->getCursorContainer());
+        this->paymentContainer2.leftMouseClicked(x,y,this->getPlayer()->getCursorContainer());
+        // Only allow interaction if the player's container is empty
+        if (this->getPlayer()->getCursorContainer().isEmpty())this->itemForSaleContainer.leftMouseClicked(x,y,this->getPlayer()->getCursorContainer());
+    }
+     if (button == 2) {
+        this->paymentContainer1.rightMouseClicked(x,y,this->getPlayer()->getCursorContainer());
+        this->paymentContainer2.rightMouseClicked(x,y,this->getPlayer()->getCursorContainer());
+        // Only allow interaction with the the player's container is empty
+        if (this->getPlayer()->getCursorContainer().isEmpty()){
+            this->itemForSaleContainer.rightMouseClicked(x,y,this->getPlayer()->getCursorContainer()); 
+        }
+    }
     
 }
 void TradingState::draw(){
