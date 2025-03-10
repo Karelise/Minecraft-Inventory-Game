@@ -16,12 +16,20 @@ void TradingState::trade(){
         Item newItem = instantiator->getItemFromNumber(2);
         this->itemForSaleContainer.setCurrentItem(newItem);
         Item newItem2 = instantiator->getItemFromNumber(3);
-        this->paymentContainer.setCurrentItem(newItem2);
+        this->paymentContainer.setCurrentItem(newItem);
 }
 
 
-void TradingState::mouseMoved(int x, int y){}
-void TradingState::mousePressed(int x, int y, int button){}
+void TradingState::mouseMoved(int x, int y){
+    State::mouseMoved(x,y);
+
+    //check if entered the trading slots=
+}
+void TradingState::mousePressed(int x, int y, int button){
+    State::mousePressed(x,y,button);
+    //check if clicked on trading slots
+    
+}
 void TradingState::draw(){
     this->trade();
     this->background.draw(0,0);
