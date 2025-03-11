@@ -15,6 +15,7 @@ TradingState::TradingState(Player* player, ItemHandler* instantiator): State(pla
 bool TradingState:: canTrade(){return true;}
 void TradingState::trade(){}
 
+void TradingState::update(){ if (canTrade()) trade(); }
 
 void TradingState::mouseMoved(int x, int y){
     State::mouseMoved(x,y);
@@ -50,4 +51,3 @@ void TradingState::draw(){
     this->itemForSaleContainer.draw();
     this->getPlayer()->draw();
 }
-void TradingState::update(){}
