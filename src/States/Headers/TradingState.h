@@ -25,11 +25,12 @@ class TradingState: public State {
 
     bool canTrade();
     void trade();
-    void keyPressed(int key) { if (key == 'T' || key == 't') trade(); };
-
 
     void mouseMoved(int x, int y);
     void mousePressed(int x, int y, int button);
     void draw();
-    void update();
+    void update(){};
+    void keyPressed(int key) { if (key == 'T' || key == 't') trade(); };
+
+    pair<Item,int> getItemFromTrade(ItemContainer paymentContainer1, ItemContainer paymentContainer2);
 };
