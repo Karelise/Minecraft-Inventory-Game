@@ -421,6 +421,22 @@ pair<Item, int> CraftingState::getItemFromRecipie(vector<int> grid) {
     result.first = instantiator->getItemFromNumber(61);
     result.second = 1;
 } 
+    if (grid == vector<int> // Gold Nugget
+    {35, 0, 0,
+    0, 0, 0,
+    0, 0, 0}
+    ) {
+    result.first = instantiator->getItemFromNumber(66);
+    result.second = 9;
+} 
+    if (grid == vector<int> // Golden Carrot
+        {66, 66, 66,
+        66, 64, 66,
+        66, 66, 66}
+) {
+    result.first = instantiator->getItemFromNumber(65);
+    result.second = 1;
+} 
         return result;    
 }
 

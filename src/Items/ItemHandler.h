@@ -108,6 +108,13 @@ class ItemHandler {
 
             // DLC: Emeralds
             itemList.push_back(Item(62, 64, 0, getSpriteFromSheet(2, 19), "Emerald"));
+            itemList.push_back(Item(63, 64, 0, getSpriteFromSheet(9, 18), "Ruby"));
+            itemList.push_back(Item(64, 64, 0, getSpriteFromSheet(6, 16), "Carrot"));
+            itemList.push_back(Item(65, 64, 0, getSpriteFromSheet(13, 17), "Golden Carrot"));
+            itemList.push_back(Item(66, 64, 0, getSpriteFromSheet(10, 16), "Gold Nugget"));
+
+            
+
 
         }
 };
