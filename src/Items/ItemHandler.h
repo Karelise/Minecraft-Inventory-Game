@@ -105,5 +105,9 @@ class ItemHandler {
             itemList.push_back(Item(59, 1, 0, getSpriteFromSheet(0, 10), "Ender Sword"));
             itemList.push_back(Item(60, 1, 0, getSpriteFromSheet(4, 10), "Ender Axe"));
             itemList.push_back(Item(61, 1, 0, getSpriteFromSheet(2, 10), "Ender Hoe"));
+
+            // DLC: Emeralds
+            itemList.push_back(Item(62, 64, 0, getSpriteFromSheet(2, 19), "Emerald"));
+
         }
 };
