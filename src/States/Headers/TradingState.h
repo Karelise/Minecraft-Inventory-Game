@@ -13,7 +13,11 @@ class TradingState: public State {
         vector<int> tradableItems;
         ofImage paymentItem;
         ofImage availableTradeItem;
+        ofImage tradeMoveButtonLeft;
+        ofImage tradeMoveButtonRight;
         ItemHandler* instantiator;
+        bool loadLeftButton;
+        bool loadRightButton;
 
     public:
     /**

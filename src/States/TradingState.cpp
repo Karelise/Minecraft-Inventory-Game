@@ -2,13 +2,17 @@
 
 TradingState::TradingState(Player* player, ItemHandler* instantiator): State(player){
     this->instantiator = instantiator;
+    this->loadLeftButton = true;
+    this->loadRightButton = true;
     this->background.load("images/states/villagerState.png");
+    this->tradeMoveButtonLeft.load("images/states/villagerTradeButtonLeft.png");
+    this->tradeMoveButtonRight.load("images/states/villagerTradeButtonRight.png");
     this-> paymentContainer1 = ItemContainer(140,210); 
     this-> paymentContainer2 = ItemContainer(245,210); 
     this-> itemForSaleContainer = ItemContainer(485,215);
     //vector<int> tradableItems;
     ofImage paymentItem;
-    ofImage availableTradeItem;
+    
 
 }
 
@@ -54,8 +58,11 @@ void TradingState::trade(){
             }
             break;
         case 62: // Emeralds, prices: 32 Rotten Flesh / 32 Cooked Chicken / 32 Steak
-            if (!paymentContainer1.isEmpty()){if (paymentContainer1.getItemCount()>32){ paymentContainer1.setItemCount(paymentContainer1.getItemCount()-32); }
-                else { paymentContainer1.empty(); }
+            if (!paymentContainer1.isEmpty()){
+                if (paymentContainer1.getItemCount()>32){ paymentContainer1.setItemCount(paymentContainer1.getItemCount()-32); }
+                else { 
+                    paymentContainer1.empty(); 
+                    }
                 }
             if (!paymentContainer2.isEmpty()){if (paymentContainer2.getItemCount()>32){ paymentContainer2.setItemCount(paymentContainer2.getItemCount()-32); }
                 else { paymentContainer2.empty(); }
@@ -80,6 +87,18 @@ void TradingState::mousePressed(int x, int y, int button){
         this->paymentContainer1.leftMouseClicked(x,y,this->getPlayer()->getCursorContainer());
         this->paymentContainer2.leftMouseClicked(x,y,this->getPlayer()->getCursorContainer());
         // Only allow interaction if the player's container is empty
+        
+        if(x > 59 && x < 99 && y > 85 && y < 145) //clicked left button
+        {
+            this->loadLeftButton = false;
+            this->loadRightButton = true;
+        }
+        if(x > 591 && x < 631 && y > 85 && y < 145)
+        {
+            this->loadRightButton = false;
+            this->loadLeftButton = true;
+        }
+        
         if (this->getPlayer()->getCursorContainer().isEmpty())this->itemForSaleContainer.leftMouseClicked(x,y,this->getPlayer()->getCursorContainer());
     }
      if (button == 2) {
@@ -94,6 +113,10 @@ void TradingState::mousePressed(int x, int y, int button){
 }
 void TradingState::draw(){
     this->background.draw(0,0);
+    if(this->loadLeftButton)
+        this->tradeMoveButtonLeft.draw(59, 85, 40, 60);
+    if(this->loadRightButton)
+        this->tradeMoveButtonRight.draw(591, 85, 40, 60);
     this->paymentContainer1.draw();
     this->paymentContainer2.draw();
     this->itemForSaleContainer.draw();
