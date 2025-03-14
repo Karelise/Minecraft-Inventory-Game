@@ -106,8 +106,15 @@ class ItemHandler {
             itemList.push_back(Item(60, 1, 0, getSpriteFromSheet(4, 10), "Ender Axe"));
             itemList.push_back(Item(61, 1, 0, getSpriteFromSheet(2, 10), "Ender Hoe"));
 
-            // DLC: Emeralds
+            // DLC: New Items: Emerald, Ruby, Carrot, Golden Carrot, Gold Nugget
             itemList.push_back(Item(62, 64, 0, getSpriteFromSheet(2, 19), "Emerald"));
+            itemList.push_back(Item(63, 64, 0, getSpriteFromSheet(9, 18), "Ruby"));
+            itemList.push_back(Item(64, 64, 0, getSpriteFromSheet(6, 16), "Carrot"));
+            itemList.push_back(Item(65, 64, 0, getSpriteFromSheet(13, 17), "Golden Carrot"));
+            itemList.push_back(Item(66, 64, 0, getSpriteFromSheet(10, 16), "Gold Nugget"));
+
+            
+
 
         }
 };
