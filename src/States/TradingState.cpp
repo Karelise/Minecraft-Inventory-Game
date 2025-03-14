@@ -87,17 +87,18 @@ void TradingState::mousePressed(int x, int y, int button){
         this->paymentContainer1.leftMouseClicked(x,y,this->getPlayer()->getCursorContainer());
         this->paymentContainer2.leftMouseClicked(x,y,this->getPlayer()->getCursorContainer());
         // Only allow interaction if the player's container is empty
-        
-        if(x > 59 && x < 99 && y > 85 && y < 145) //clicked left button
-        {
-            this->loadLeftButton = false;
-            this->loadRightButton = true;
-        }
-        if(x > 591 && x < 631 && y > 85 && y < 145)
-        {
-            this->loadRightButton = false;
-            this->loadLeftButton = true;
-        }
+        if(this->loadLeftButton)
+            if(x > 59 && x < 99 && y > 85 && y < 145) //clicked left button
+            {
+                this->loadLeftButton = false;
+                this->loadRightButton = true;
+            }
+        if(this->loadRightButton)
+            if(x > 591 && x < 631 && y > 85 && y < 145)
+            {
+                this->loadRightButton = false;
+                this->loadLeftButton = true;
+            }
         
         if (this->getPlayer()->getCursorContainer().isEmpty())this->itemForSaleContainer.leftMouseClicked(x,y,this->getPlayer()->getCursorContainer());
     }
