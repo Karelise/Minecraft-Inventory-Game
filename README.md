@@ -12,8 +12,8 @@ Don't forget that you must also fill out an evaluation form in Moodle to conside
 
 ## Grading
 
-802-24-0750 Fernando I. Carrión Ortiz fernando.carrion@upr.edu
-(STUDENT NUMBER) (STUDENT NAME) (STUDENT EMAIL)
+(802-24-0750) (Fernando I. Carrión Ortiz) (fernando.carrion@upr.edu)
+(802-24-2320) (Karen E. Báez Sepúlveda) (karen.baez@upr.edu)
 
 Any project that doesn't compile will receive a 0.
 
@@ -21,3 +21,7 @@ If a partner has no commits in the repositories, they'll will receive a 0.
 
 ## Student Notes
 If you have any bonus specs, bonus or any details the TA's should know, you should include it here:
+We implemented a new mechanic: Villager Trading
+How it works...
++ "T" is the trading button
++ A trade can only be made while viewing its recipe 

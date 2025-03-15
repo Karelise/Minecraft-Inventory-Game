@@ -19,8 +19,6 @@ TradingState::TradingState(Player* player, ItemHandler* instantiator): State(pla
     this->paymentItem2 =getSpriteFromSheet(2, 19); // Emerald
     this->paymentItem2count = "2";
     this->availableTradeItemcount = "3";
-
-    //vector<int> tradableItems;
     ofImage paymentItem;
     
 
