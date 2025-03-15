@@ -12,7 +12,7 @@ Don't forget that you must also fill out an evaluation form in Moodle to conside
 
 ## Grading
 
-(STUDENT NUMBER) (STUDENT NAME) (STUDENT EMAIL)
+802-24-0750 Fernando I. Carrión Ortiz fernando.carrion@upr.edu
 (STUDENT NUMBER) (STUDENT NAME) (STUDENT EMAIL)
 
 Any project that doesn't compile will receive a 0.

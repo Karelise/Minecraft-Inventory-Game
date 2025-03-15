@@ -8,6 +8,8 @@ TradingState::TradingState(Player* player, ItemHandler* instantiator): State(pla
     this->background.load("images/states/villagerState.png");
     this->tradeMoveButtonLeft.load("images/states/villagerTradeButtonLeft.png");
     this->tradeMoveButtonRight.load("images/states/villagerTradeButtonRight.png");
+    this->villagerSoundEffect.load("audio/villager-complete-trade.mp3");
+    this->soundEffect.load("audio/buttonClick.mp3");
     this-> paymentContainer1 = ItemContainer(133,200); 
     this-> paymentContainer2 = ItemContainer(240,200); 
     this-> itemForSaleContainer = ItemContainer(477,203);
@@ -28,6 +30,8 @@ void TradingState::trade(){
     pair<Item, int> tradeResult = getItemFromTrade(paymentContainer1, paymentContainer2);    
     // If no trade is available, does not modify anything
     if (tradeResult.second == 0) return;
+    
+    this->villagerSoundEffect.play();
     
     // Adds the item for sale into the itemForSaleContainer if it is empty
     if (itemForSaleContainer.isEmpty() && tradeResult.second>0){
@@ -122,13 +126,15 @@ void TradingState::mousePressed(int x, int y, int button){
             if(x > 59 && x < 99 && y > 85 && y < 145) //clicked left button
             {
                 this->page-=1;
+                this->soundEffect.play();
             }}
         if(this->loadRightButton){ //Clicked right button
             if(x > 591 && x < 631 && y > 85 && y < 145)
             {
                 this->page+=1;
-
-            }}
+                this->soundEffect.play();
+            }
+        }
         
         if (this->page == 1){
             this->loadLeftButton = false;

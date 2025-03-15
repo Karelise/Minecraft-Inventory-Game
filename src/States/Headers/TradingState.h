@@ -15,6 +15,8 @@ class TradingState: public State {
         ofImage availableTradeItem;
         ofImage tradeMoveButtonLeft;
         ofImage tradeMoveButtonRight;
+        ofSoundPlayer villagerSoundEffect;
+        ofSoundPlayer soundEffect;
         ItemHandler* instantiator;
         int page;
         string paymentItem1count;
