@@ -10,14 +10,19 @@ class TradingState: public State {
         ItemContainer paymentContainer1;
         ItemContainer paymentContainer2;
         ItemContainer itemForSaleContainer;
-        vector<int> tradableItems;
-        ofImage paymentItem;
+        ofImage paymentItem1;
+        ofImage paymentItem2;
         ofImage availableTradeItem;
         ofImage tradeMoveButtonLeft;
         ofImage tradeMoveButtonRight;
         ItemHandler* instantiator;
+        int page;
+        string paymentItem1count;
+        string paymentItem2count;
+        string availableTradeItemcount;
         bool loadLeftButton;
         bool loadRightButton;
+        bool twoPaymentsNeeded;
 
     public:
     /**
@@ -27,7 +32,6 @@ class TradingState: public State {
     */
     TradingState(Player* player, ItemHandler* instantiator);
 
-    bool canTrade();
     void trade();
 
     void mouseMoved(int x, int y);
@@ -35,6 +39,8 @@ class TradingState: public State {
     void draw();
     void update(){};
     void keyPressed(int key) { if (key == 'T' || key == 't') trade(); };
+
+    ofImage getSpriteFromSheet(int col, int row);
 
     pair<Item,int> getItemFromTrade(ItemContainer paymentContainer1, ItemContainer paymentContainer2);
 };
